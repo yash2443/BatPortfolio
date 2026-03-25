@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- SEO Meta Tags -->
+    <title>BAT24 (Yash Gupta)</title>
+    <meta
+      name="description"
+      content="Hi, I'm Yash Gupta — a Product Operations & Technical Strategist blending business execution with technical automation."
+    />
+    <meta
+      name="keywords"
+      content="Product Operations, Technical Strategy, Automation, Business Strategy, Technical Execution"
+    />
+    <meta name="author" content="Yash Gupta" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BAT24 (Yash Gupta)" />
+    <meta
+      property="og:description"
+      content="Hi, I'm Yash Gupta — a Product Operations & Technical Strategist blending business execution with technical automation."
+    />
+    <meta property="og:site_name" content="BAT24 (Yash Gupta)" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BAT24 (Yash Gupta)" />
+    <meta
+      name="twitter:description"
+      content="Hi, I'm Yash Gupta — a Product Operations & Technical Strategist."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Brawler:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css?v=6" />
+    <link rel="stylesheet" href="styles/macos.css?v=6" />
+    <link rel="stylesheet" href="styles/dock.css?v=6" />
+    <link rel="stylesheet" href="styles/pages.css?v=6" />
+    <link rel="stylesheet" href="styles/animations.css?v=6" />
+    <link rel="stylesheet" href="styles/responsive.css?v=6" />
+  </head>
+  <body>
+    <!-- macOS Desktop Wallpaper -->
+    <div class="macos-wallpaper"></div>
+
+    <div id="root">
+      <!-- macOS Top Menu Bar -->
+      <header class="macos-menubar" id="macos-menubar">
+        <div class="menubar-left">
+          <button class="menubar-apple" id="apple-menu-btn" title="Bat Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C10.5 4 7 5.5 3 7c1 3 2 5.5 4 7.5-1 1.5-2 3-2.5 4.5 2 1.5 4 2 5.5 1 .5-.3 1.2-.7 2-1 .8.3 1.5.7 2 1 1.5 1 3.5.5 5.5-1-.5-1.5-1.5-3-2.5-4.5 2-2 3-4.5 4-7.5-4-1.5-7.5-3-9-5zm-3 8.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm6 0c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"
+              />
+            </svg>
+          </button>
+          <span class="menubar-app-name">BAT24</span>
+        </div>
+        <div class="menubar-right">
+          <button
+            class="menubar-icon"
+            id="spotlight-btn"
+            title="Spotlight Search (⌘K)"
+          >
+            <span
+              class="iconify"
+              data-icon="solar:magnifer-linear"
+              data-width="14"
+            ></span>
+          </button>
+          <button
+            class="menubar-icon"
+            id="control-center-btn"
+            title="Control Center"
+          >
+            <span
+              class="iconify"
+              data-icon="solar:slider-horizontal-linear"
+              data-width="14"
+            ></span>
+          </button>
+          <button class="menubar-icon menubar-wifi">
+            <span
+              class="iconify"
+              data-icon="solar:wifi-linear"
+              data-width="14"
+            ></span>
+          </button>
+          <button class="menubar-icon menubar-battery">
+            <span
+              class="iconify"
+              data-icon="solar:battery-full-linear"
+              data-width="16"
+            ></span>
+          </button>
+          <div class="menubar-clock" id="menubar-clock"></div>
+        </div>
+      </header>
+
+      <!-- Spotlight Search Overlay -->
+      <div class="spotlight-overlay" id="spotlight-overlay">
+        <div class="spotlight-container">
+          <div class="spotlight-input-wrap">
+            <span
+              class="iconify"
+              data-icon="solar:magnifer-linear"
+              data-width="20"
+            ></span>
+            <input
+              type="text"
+              class="spotlight-input"
+              id="spotlight-input"
+              placeholder="Spotlight Search"
+              autocomplete="off"
+            />
+            <kbd class="spotlight-kbd">ESC</kbd>
+          </div>
+          <div class="spotlight-results" id="spotlight-results"></div>
+        </div>
+      </div>
+
+      <!-- Control Center Dropdown -->
+      <div class="control-center" id="control-center">
+        <div class="cc-section">
+          <div class="cc-row">
+            <div class="cc-tile" id="cc-wifi">
+              <span
+                class="iconify"
+                data-icon="solar:wifi-bold"
+                data-width="20"
+              ></span>
+              <span class="cc-tile-label">Wi-Fi</span>
+              <span class="cc-tile-status">Connected</span>
+            </div>
+            <div class="cc-tile" id="cc-bluetooth">
+              <span
+                class="iconify"
+                data-icon="solar:bluetooth-bold"
+                data-width="20"
+              ></span>
+              <span class="cc-tile-label">Bluetooth</span>
+              <span class="cc-tile-status">On</span>
+            </div>
+          </div>
+          <div class="cc-row">
+            <div class="cc-tile cc-tile-active" id="cc-dark-mode">
+              <span
+                class="iconify"
+                data-icon="solar:moon-bold"
+                data-width="20"
+              ></span>
+              <span class="cc-tile-label">Dark Mode</span>
+            </div>
+            <div class="cc-tile" id="cc-focus">
+              <span
+                class="iconify"
+                data-icon="solar:moon-sleep-bold"
+                data-width="20"
+              ></span>
+              <span class="cc-tile-label">Focus</span>
+            </div>
+          </div>
+        </div>
+        <div class="cc-section">
+          <div class="cc-slider-row">
+            <span
+              class="iconify"
+              data-icon="solar:display-bold"
+              data-width="16"
+            ></span>
+            <input
+              type="range"
+              class="cc-slider"
+              min="0"
+              max="100"
+              value="80"
+            />
+          </div>
+          <div class="cc-slider-row">
+            <span
+              class="iconify"
+              data-icon="solar:volume-bold"
+              data-width="16"
+            ></span>
+            <input
+              type="range"
+              class="cc-slider"
+              min="0"
+              max="100"
+              value="60"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Main App Window -->
+      <div id="app" class="macos-window">
+        <!-- Window Title Bar with Traffic Lights -->
+        <div class="window-titlebar" id="window-titlebar">
+          <div class="window-traffic-lights">
+            <button
+              class="traffic-light tl-close"
+              id="tl-close-btn"
+              title="Close"
+            >
+              <span class="tl-icon">×</span>
+            </button>
+            <button
+              class="traffic-light tl-minimize"
+              id="tl-minimize-btn"
+              title="Minimize"
+            >
+              <span class="tl-icon">−</span>
+            </button>
+            <button
+              class="traffic-light tl-maximize"
+              id="tl-maximize-btn"
+              title="Maximize"
+            >
+              <span class="tl-icon">+</span>
+            </button>
+          </div>
+          <div class="window-title" id="window-title">
+            <span class="window-title-icon">
+              <span
+                class="iconify"
+                data-icon="solar:home-2-bold-duotone"
+                data-width="14"
+                id="window-title-iconify"
+              ></span>
+            </span>
+            <span id="window-title-text">Home</span>
+          </div>
+          <div class="window-titlebar-spacer"></div>
+        </div>
+
+        <!-- Page content rendered here by JS -->
+        <main id="page-container" class="page-container">
+          <div id="page-content" class="page-content"></div>
+        </main>
+      </div>
+
+      <!-- Dock Navigation -->
+      <nav id="app-dock" class="app-dock">
+        <div class="dock-container">
+          <div class="dock-items">
+            <button
+              class="dock-item active"
+              data-page="home"
+              data-tooltip="Home"
+            >
+              <div class="dock-icon-wrap">
+                <span
+                  class="iconify"
+                  data-icon="solar:home-2-bold-duotone"
+                  data-width="24"
+                ></span>
+              </div>
+            </button>
+            <button class="dock-item" data-page="about" data-tooltip="About">
+              <div class="dock-icon-wrap">
+                <span
+                  class="iconify"
+                  data-icon="solar:user-bold-duotone"
+                  data-width="24"
+                ></span>
+              </div>
+            </button>
+            <button class="dock-item" data-page="work" data-tooltip="Work">
+              <div class="dock-icon-wrap">
+                <span
+                  class="iconify"
+                  data-icon="solar:case-round-bold-duotone"
+                  data-width="24"
+                ></span>
+              </div>
+            </button>
+            <button
+              class="dock-item"
+              data-page="resources"
+              data-tooltip="Resources"
+            >
+              <div class="dock-icon-wrap">
+                <span
+                  class="iconify"
+                  data-icon="solar:bookmark-square-bold-duotone"
+                  data-width="24"
+                ></span>
+              </div>
+            </button>
+            <div class="dock-divider"></div>
+            <button
+              class="dock-item dock-theme-toggle"
+              data-tooltip="Toggle Theme"
+              id="theme-toggle"
+            >
+              <div class="dock-icon-wrap">
+                <span
+                  class="iconify theme-icon-dark"
+                  data-icon="solar:moon-bold-duotone"
+                  data-width="24"
+                ></span>
+                <span
+                  class="iconify theme-icon-light"
+                  data-icon="solar:sun-bold-duotone"
+                  data-width="24"
+                ></span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js?v=6"></script>
+    <script src="js/dock.js?v=6"></script>
+    <script src="js/animations.js?v=6"></script>
+    <script src="js/pages/home.js?v=6"></script>
+    <script src="js/pages/about.js?v=6"></script>
+    <script src="js/pages/work.js?v=6"></script>
+    <script src="js/pages/resources.js?v=6"></script>
+    <script src="js/pages/settings.js?v=6"></script>
+    <script src="js/audio.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+    <script src="js/macos.js?v=6"></script>
+  </body>
+</html>

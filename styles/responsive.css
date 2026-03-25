@@ -1,0 +1,510 @@
+/* ============================================
+   BAT24 — Responsive Design
+   ============================================ */
+
+/* --- Tablet (768px and below) --- */
+@media (max-width: 768px) {
+  :root {
+    --fs-hero: clamp(2.5rem, 10vw, 4rem);
+    --fs-4xl: 2.25rem;
+    --fs-3xl: 1.75rem;
+  }
+
+  .page-content {
+    padding: var(--space-10) var(--space-6) calc(var(--space-20) + 60px);
+  }
+
+  /* macOS Window */
+  .macos-window {
+    width: calc(100% - 8px);
+    margin: calc(32px + 4px) 4px 0 4px;
+    height: calc(100% - 32px - 8px - 80px);
+  }
+
+  /* Dock */
+  .dock-container {
+    padding: var(--space-2);
+  }
+
+  .dock-item {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dock-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .dock-items {
+    gap: 2px;
+    height: 44px;
+  }
+
+  /* Home Bento */
+  .home-bento {
+    flex-direction: column;
+    max-width: 480px;
+    padding: 8px;
+    gap: 16px;
+  }
+
+  .bento-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .profile-widget {
+    min-height: auto;
+  }
+
+  .time-clock {
+    font-size: 32px;
+  }
+
+  /* Home */
+  .home-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .home-actions {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Work page */
+  .work-page {
+    flex-direction: column;
+  }
+
+  .work-sidebar {
+    width: 100%;
+    flex-shrink: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-3) 0;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 0 var(--space-3);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: var(--space-2) var(--space-3);
+    font-size: 12px;
+  }
+
+  .sidebar-section {
+    margin-bottom: var(--space-2);
+  }
+
+  .sidebar-title {
+    font-size: 9px;
+    padding: 0 var(--space-3);
+    margin-bottom: var(--space-1);
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-title {
+    font-size: 22px;
+  }
+
+  /* Playground grid */
+  .playground-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Spotlight */
+  .spotlight-container {
+    width: 95vw;
+  }
+
+  /* Control Center */
+  .control-center {
+    width: 90vw;
+    right: 5vw;
+  }
+
+  /* Desktop apps */
+  .desktop-apps {
+    gap: 16px;
+  }
+
+  .app-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    border-radius: 12px;
+  }
+
+  .desktop-app span {
+    font-size: 10px;
+  }
+}
+
+/* --- Mobile (480px and below) --- */
+@media (max-width: 480px) {
+  :root {
+    --fs-hero: clamp(2rem, 12vw, 3rem);
+    --fs-4xl: 1.75rem;
+    --fs-3xl: 1.5rem;
+    --fs-2xl: 1.25rem;
+  }
+
+  .page-content {
+    padding: var(--space-8) var(--space-4) calc(var(--space-16) + 60px);
+  }
+
+  /* macOS: hide some menubar items */
+  .menubar-wifi,
+  .menubar-battery {
+    display: none;
+  }
+
+  .menubar-clock {
+    font-size: 12px;
+  }
+
+  .menubar-app-name {
+    font-size: 12px;
+  }
+
+  /* Window */
+  .macos-window {
+    width: 100%;
+    margin: 32px 0 0 0;
+    border-radius: 0;
+    height: calc(100% - 32px - 70px);
+    border-left: none;
+    border-right: none;
+  }
+
+  .window-titlebar {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .window-title {
+    font-size: 12px;
+  }
+
+  /* Dock - shrink further */
+  .app-dock {
+    bottom: var(--space-3);
+    left: var(--space-2);
+    right: var(--space-2);
+    transform: none;
+  }
+
+  .dock-container {
+    width: 100%;
+  }
+
+  .dock-items {
+    justify-content: center;
+  }
+
+  .dock-item {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dock-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+
+  /* Tooltips off on mobile */
+  .dock-item::before {
+    display: none;
+  }
+
+  /* Dock reflection off on mobile */
+  .dock-container::after {
+    display: none;
+  }
+
+  /* Home Bento */
+  .home-bento {
+    padding: 4px;
+    gap: 12px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+  }
+
+  .profile-desc {
+    font-size: 12px;
+  }
+
+  .profile-header {
+    height: 80px;
+  }
+
+  .profile-content {
+    padding: 12px 16px 16px;
+  }
+
+  .time-clock {
+    font-size: 28px;
+  }
+
+  .time-widget {
+    min-height: 150px;
+  }
+
+  .github-count {
+    font-size: 28px;
+  }
+
+  .btn-chat,
+  .btn-linkedin {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  /* Home */
+  .home-page {
+    padding: var(--space-4);
+  }
+
+  .home-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .home-brand {
+    font-size: var(--fs-md);
+  }
+
+  .home-title {
+    font-size: var(--fs-xl);
+  }
+
+  .home-description {
+    font-size: var(--fs-sm);
+  }
+
+  .home-social-links {
+    gap: var(--space-2);
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* About */
+  .about-page {
+    gap: var(--space-8);
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: var(--space-6);
+  }
+
+  /* Work */
+  .project-card-info {
+    padding: var(--space-4);
+  }
+
+  .work-toolbar {
+    height: 38px;
+    gap: var(--space-2);
+  }
+
+  .toolbar-path {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  /* Experiment */
+  .experiment-card {
+    padding: var(--space-6);
+  }
+
+  /* Spotlight */
+  .spotlight-overlay {
+    padding-top: 10vh;
+  }
+
+  .spotlight-input {
+    font-size: 16px;
+  }
+
+  /* Sticky Widget */
+  .sticky-textarea {
+    font-size: 13px;
+    min-height: 100px;
+  }
+
+  /* Desktop apps */
+  .desktop-apps {
+    gap: 12px;
+  }
+
+  .app-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 10px;
+  }
+
+  .desktop-app span {
+    font-size: 9px;
+  }
+
+  /* Control center */
+  .control-center {
+    width: calc(100% - 16px);
+    right: 8px;
+  }
+}
+
+/* --- Very small screens (360px and below) --- */
+@media (max-width: 360px) {
+  .menubar-clock {
+    font-size: 11px;
+  }
+
+  .dock-item {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dock-icon-wrap {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+
+  .dock-divider {
+    margin: 0 var(--space-1);
+  }
+
+  .time-clock {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* --- Large screens (1280px+) --- */
+@media (min-width: 1280px) {
+  .macos-window {
+    width: calc(100% - 32px);
+    margin: calc(32px + 12px) 16px 0 16px;
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .playground-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-bento {
+    max-width: 1000px;
+  }
+}
+
+/* --- Extra Large screens (1600px+) --- */
+@media (min-width: 1600px) {
+  .home-bento {
+    max-width: 1100px;
+    gap: 24px;
+  }
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dock animations override for mobile */
+@media (max-width: 480px) {
+  @keyframes dockSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .macos-menubar {
+    height: 28px;
+  }
+
+  .macos-window {
+    margin-top: 32px;
+    height: calc(100% - 32px - 60px);
+  }
+
+  .dock-items {
+    height: 36px;
+  }
+
+  .dock-item {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dock-icon-wrap {
+    width: 28px;
+    height: 28px;
+  }
+
+  .app-dock {
+    bottom: 4px;
+  }
+
+  .home-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+}
