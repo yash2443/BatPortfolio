@@ -6,14 +6,9 @@ const ResourcesPage = (() => {
   const resourceCategories = [
     { name: 'AI', color: '#a855f7', icon: 'solar:magic-stick-3-bold-duotone' },
     { name: 'Asset', color: '#3b82f6', icon: 'solar:box-bold-duotone' },
-    { name: 'Event', color: '#f59e0b', icon: 'solar:calendar-bold-duotone' },
     { name: 'Explore', color: '#10b981', icon: 'solar:compass-bold-duotone' },
-    { name: 'Font', color: '#f43f5e', icon: 'solar:text-bold-duotone' },
     { name: 'Inspiration', color: '#eab308', icon: 'solar:lightbulb-bold-duotone' },
     { name: 'Learn', color: '#06b6d4', icon: 'solar:book-bookmark-bold-duotone' },
-    { name: 'Patreon', color: '#ec4899', icon: 'solar:heart-bold-duotone' },
-    { name: 'Portfolio', color: '#14b8a6', icon: 'solar:folder-with-files-bold-duotone' },
-    { name: 'Talent', color: '#8b5cf6', icon: 'solar:users-group-rounded-bold-duotone' },
     { name: 'Team', color: '#0ea5e9', icon: 'solar:user-circle-bold-duotone' },
     { name: 'Tool', color: '#64748b', icon: 'solar:settings-bold-duotone' }
   ];
@@ -41,7 +36,7 @@ const ResourcesPage = (() => {
     { title: 'Pinterest', desc: 'Pinterest is a visual discovery engine for finding ideas like recipes, home and style inspiration...', type: 'Explore', tags: ['General'], url: 'https://www.pinterest.com/', img: 'img/resources/pinterest_19.jpg' },
     
     // Additional Tech, PM & Learn additions
-    { title: 'Notion', desc: 'The all-in-one workspace for your notes, tasks, wikis, and databases.', type: 'Tool', tags: ['Product Management', 'Organization'], url: 'https://www.notion.so/', img: 'img/resources/notion_20.jpg' },
+    { title: 'Notion', desc: 'The all-in-one workspace for your notes, tasks, wikis, and databases.', type: 'Tool,Team', tags: ['Tool', 'Team'], url: 'https://www.notion.so/', img: 'img/resources/notion_20.jpg' },
     { title: 'Linear', desc: 'A better way to build products. Meet the new standard for modern software development.', type: 'Tool', tags: ['Product Management', 'Productivity'], url: 'https://linear.app/', img: 'img/resources/linear_21.jpg' },
     { title: 'Figma', desc: 'The collaborative interface design tool. Figma connects everyone in the design process.', type: 'Tool', tags: ['Product Design', 'UI/UX'], url: 'https://www.figma.com/', img: 'img/resources/figma_22.jpg' },
     { title: 'Miro', desc: 'The visual collaboration platform for every team. Create your next big thing.', type: 'Tool', tags: ['Product Management', 'Whiteboard'], url: 'https://miro.com/', img: 'img/resources/miro_23.jpg' },
@@ -93,219 +88,19 @@ const ResourcesPage = (() => {
     { title: 'freeCodeCamp', desc: 'Learn to code — for free. Build projects. Earn certifications.', type: 'Learn', tags: ['Web Design/Dev', 'Education'], url: 'https://www.freecodecamp.org/', img: 'img/resources/freecodecamp_69.jpg' }
   ];
 
-  let activeType = 'All Resources';
+  let activeFilterPill = 'All';
 
   const uniqueTags = Array.from(new Set(resources.flatMap(r => r.tags))).sort();
 
   function render() {
-    let filteredResources = resources;
-    if (activeType !== 'All Resources') {
-      filteredResources = resources.filter(r => r.type === activeType);
-    }
 
     return `
-      <style>
-        .resources-layout {
-          display: flex;
-          height: 100%;
-          width: 100%;
-          font-family: var(--font-primary);
-          overflow: hidden;
-          background: var(--bg-primary);
-        }
-        .res-sidebar {
-          width: 240px;
-          flex-shrink: 0;
-          height: 100%;
-          border-right: 1px solid var(--border-color);
-          background: var(--bg-secondary);
-          display: flex;
-          flex-direction: column;
-          overflow-y: auto;
-          padding: 16px 0;
-        }
-        .res-sidebar-section {
-          margin-bottom: 24px;
-        }
-        .res-sidebar-title {
-          font-size: 10px;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--text-tertiary);
-          padding: 0 16px;
-          margin-bottom: 8px;
-          font-weight: 600;
-        }
-        .res-sidebar-item {
-          display: flex;
-          align-items: center;
-          padding: 8px 16px;
-          margin: 2px 8px;
-          border-radius: 6px;
-          cursor: pointer;
-          color: var(--text-secondary);
-          font-size: 13px;
-          transition: all 0.2s;
-        }
-        .res-sidebar-item:hover {
-          background: var(--bg-glass-hover);
-          color: var(--text-primary);
-        }
-        .res-sidebar-item.active {
-          background: var(--bg-glass-strong);
-          color: var(--text-primary);
-          font-weight: 500;
-        }
-        .res-main {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-          overflow: hidden;
-        }
-        .res-topbar {
-          height: 56px;
-          border-bottom: 1px solid var(--border-color);
-          display: flex;
-          align-items: center;
-          padding: 0 24px;
-          gap: 16px;
-          flex-shrink: 0;
-        }
-        .res-search-icon {
-          color: var(--text-muted);
-        }
-        .res-search {
-          background: transparent;
-          border: none;
-          outline: none;
-          color: var(--text-primary);
-          font-size: 14px;
-          flex: 1;
-          font-family: var(--font-primary);
-        }
-        .res-search::placeholder {
-          color: var(--text-muted);
-        }
-        .res-content-area {
-          flex: 1;
-          overflow-y: auto;
-          padding: 24px;
-        }
-        .res-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-          gap: 20px;
-        }
-        .res-card {
-          background: var(--bg-card);
-          border: 1px solid var(--border-color);
-          border-radius: 12px;
-          overflow: hidden;
-          transition: all 0.2s;
-          display: flex;
-          flex-direction: column;
-          text-decoration: none;
-          color: inherit;
-        }
-        .res-card:hover {
-          transform: translateY(-2px);
-          border-color: var(--border-hover);
-          box-shadow: var(--shadow-md);
-        }
-        .res-card-img {
-          height: 160px;
-          width: 100%;
-          background-position: center;
-          background-size: cover;
-          border-bottom: 1px solid var(--border-color);
-        }
-        .res-card-body {
-          padding: 16px;
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-        }
-        .res-card-title {
-          font-size: 14px;
-          font-weight: 600;
-          color: var(--text-primary);
-          margin-bottom: 6px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .res-card-desc {
-          font-size: 12px;
-          color: var(--text-secondary);
-          line-height: 1.5;
-          margin-bottom: 16px;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-          flex: 1;
-        }
-        .res-card-footer {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-top: auto;
-        }
-        .res-tags {
-          display: flex;
-          gap: 6px;
-          flex-wrap: wrap;
-        }
-        .res-tag {
-          font-size: 10px;
-          padding: 2px 6px;
-          border-radius: 4px;
-          background: var(--bg-glass);
-          color: var(--text-secondary);
-          border: 1px solid var(--border-color);
-        }
-        .res-tag-primary {
-          background: rgba(var(--accent-rgb, 124, 58, 237), 0.1);
-          color: var(--text-primary);
-          border: none;
-        }
-        .res-link-icon {
-          color: var(--text-muted);
-          transition: color 0.2s;
-        }
-        .res-card:hover .res-link-icon {
-          color: var(--text-primary);
-        }
-        .res-tag-list-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 6px 16px;
-          color: var(--text-secondary);
-          font-size: 12px;
-          cursor: pointer;
-        }
-        .res-tag-list-item:hover {
-          color: var(--text-primary);
-        }
-        .res-tag-box {
-          width: 12px;
-          height: 12px;
-          border: 1px solid var(--text-muted);
-          border-radius: 2px;
-          margin-right: 8px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-      </style>
       <div class="resources-layout animate-in stagger-1">
         <aside class="res-sidebar">
           
           <div class="res-sidebar-section">
             <div class="res-sidebar-title">Favorites</div>
-            <div class="res-sidebar-item ${activeType === 'All Resources' ? 'active' : ''}" onclick="window.setResourceType('All Resources')">
+            <div class="res-sidebar-item ${activeFilterPill === 'All' ? 'active' : ''}" data-cat="All" onclick="window.setResourcePill('All', this)">
               <span class="iconify" data-icon="solar:folder-with-files-bold-duotone" style="margin-right: 12px; font-size: 16px; color: var(--accent-primary);"></span>
               All Resources
             </div>
@@ -314,7 +109,7 @@ const ResourcesPage = (() => {
           <div class="res-sidebar-section">
             <div class="res-sidebar-title">Type</div>
             ${resourceCategories.map(cat => `
-              <div class="res-sidebar-item ${activeType === cat.name ? 'active' : ''}" onclick="window.setResourceType('${cat.name}')">
+              <div class="res-sidebar-item ${activeFilterPill === cat.name ? 'active' : ''}" data-cat="${cat.name}" onclick="window.setResourcePill('${cat.name}', this)">
                 <span class="iconify" data-icon="solar:folder-bold-duotone" style="margin-right: 12px; font-size: 16px; color: ${cat.color};"></span>
                 ${cat.name}
               </div>
@@ -337,10 +132,11 @@ const ResourcesPage = (() => {
         </aside>
 
         <main class="res-main">
+          <div class="ios-page-title">Resources</div>
           
           <div class="res-topbar">
-            <span class="iconify res-search-icon" data-icon="solar:minimalistic-magnifer-linear"></span>
-            <input type="text" class="res-search" placeholder="Search resources..." id="res-search-input" oninput="window.filterResources()">
+            <!-- Search is now prominently featured inside the content area for better UX -->
+            <div style="flex: 1;"></div>
             <div style="display: flex; gap: 8px; color: var(--text-muted);">
               <span class="iconify" data-icon="solar:widget-3-linear" style="cursor:pointer; color: var(--text-primary);"></span>
               <span class="iconify" data-icon="solar:list-linear" style="cursor:pointer;"></span>
@@ -348,21 +144,38 @@ const ResourcesPage = (() => {
           </div>
           
           <div class="res-content-area" id="res-grid-container">
-            <div style="margin-bottom: 16px; font-size: 12px; color: var(--text-muted);">
-              ${filteredResources.length} of ${resources.length} resources - in ${activeType.toLowerCase()}
+            
+            <div class="resources-search-wrap animate-in stagger-2">
+              <div class="resources-search-input-box">
+                <span class="iconify" data-icon="solar:magnifer-linear"></span>
+                <input type="text" id="res-search-input-main" placeholder="Search resources..." oninput="window.filterResourcesByDOM()">
+              </div>
+              <div class="resources-filter-pills">
+                <button class="resource-pill active" data-cat="All" onclick="window.setResourcePill('All', this)">All</button>
+                ${resourceCategories.map(cat => `
+                  <button class="resource-pill" data-cat="${cat.name}" onclick="window.setResourcePill('${cat.name}', this)">${cat.name}</button>
+                `).join('')}
+              </div>
             </div>
-            <div class="res-grid">
-              ${filteredResources.map(res => {
-                const typeColor = resourceCategories.find(c => c.name === res.type)?.color || 'var(--accent-primary)';
+
+            <div class="res-empty-state" id="res-empty-state" style="display: none;">
+              <span class="iconify" data-icon="solar:inbox-bold-duotone"></span>
+              <div id="res-empty-text">No resources found</div>
+            </div>
+
+            <div class="res-grid" id="res-cards-grid">
+              ${resources.map(res => {
+                const types = res.type.split(',');
+                const typeColor = resourceCategories.find(c => c.name === types[0])?.color || 'var(--accent-primary)';
                 return `
-                  <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="res-card">
-                    <div class="res-card-img" style="background: url('${res.img}'); background-size: cover; background-position: center;"></div>
+                  <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="res-card live-filter-card animate-on-scroll" data-title="${res.title.replace(/"/g, '&quot;').toLowerCase()}" data-desc="${res.desc.replace(/"/g, '&quot;').toLowerCase()}" data-type="${res.type}" data-tags="${res.tags.join(' ').toLowerCase()}" style="transition: opacity 0.1s ease, transform 0.1s ease;">
+                    <div class="res-card-img" style="background: url('${res.img}') center/cover no-repeat;" onerror="this.style.backgroundImage='url(https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop&grayscale)'"><img src="${res.img}" style="display:none" onerror="this.onerror=null; this.parentElement.style.backgroundImage='url(https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop&grayscale)'"></div>
                     <div class="res-card-body">
                       <div class="res-card-title">${res.title}</div>
                       <div class="res-card-desc">${res.desc}</div>
                       <div class="res-card-footer">
                         <div class="res-tags">
-                          <span class="res-tag res-tag-primary" style="background: ${typeColor}20; color: ${typeColor};">${res.type}</span>
+                          ${types.map(t => { const c = resourceCategories.find(cat => cat.name === t.trim())?.color || 'var(--accent-primary)'; return `<span class="res-tag res-tag-primary" style="background: ${c}20; color: ${c};">${t.trim()}</span>`; }).join('')}
                           ${res.tags.slice(0, 2).map(tag => `<span class="res-tag">${tag}</span>`).join('')}
                           ${res.tags.length > 2 ? `<span class="res-tag">+${res.tags.length - 2}</span>` : ''}
                         </div>
@@ -384,68 +197,84 @@ const ResourcesPage = (() => {
     if (window.Iconify) {
       window.Iconify.scan(container);
     }
+
+    if (window.AnimationController && AnimationController.observeElements) {
+      AnimationController.observeElements(container);
+    }
+
+    // iOS large title scroll behavior (mobile only)
+    if (window.innerWidth <= 768) {
+      const scrollEl = container.querySelector('.page-content') || container;
+      const title = container.querySelector('.ios-page-title');
+      if (scrollEl && title) {
+        scrollEl.addEventListener('scroll', () => {
+          title.classList.toggle('scrolled', scrollEl.scrollTop > 40);
+        }, { passive: true });
+      }
+    }
   }
 
-  window.setResourceType = function(type) {
-    activeType = type;
-    if (typeof AppController !== 'undefined') {
-        const container = document.getElementById('page-content');
-        if (container) {
-          container.innerHTML = render();
-          afterRender(container);
-        }
+  window.setResourcePill = function(catName, btnEl) {
+    document.querySelectorAll('.resource-pill').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.res-sidebar-item').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    
+    // Sync active states across both sidebar and pills
+    const matchingPill = document.querySelector(`.resource-pill[data-cat="${catName}"]`);
+    if (matchingPill) matchingPill.classList.add('active');
+    
+    const matchingSidebar = document.querySelector(`.res-sidebar-item[data-cat="${catName}"]`);
+    if (matchingSidebar) matchingSidebar.classList.add('active');
+
+    activeFilterPill = catName;
+    window.filterResourcesByDOM();
+  };
+
+  window.filterResourcesByDOM = function() {
+    const inputEl = document.getElementById('res-search-input-main');
+    const query = inputEl ? inputEl.value.toLowerCase().trim() : '';
+    const cards = document.querySelectorAll('.live-filter-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const title = card.getAttribute('data-title');
+      const desc = card.getAttribute('data-desc');
+      const type = card.getAttribute('data-type');
+      const tags = card.getAttribute('data-tags');
+
+      const matchesCat = activeFilterPill === 'All' || type.split(',').includes(activeFilterPill);
+      const matchesSearch = query === '' || title.includes(query) || desc.includes(query) || type.toLowerCase().includes(query) || tags.includes(query);
+
+      if (matchesCat && matchesSearch) {
+        card.style.display = 'flex';
+        // Need a tiny timeout to allow display:flex to apply before changing opacity for transition
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 10);
+        visibleCount++;
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          if (card.style.opacity === '0') {
+            card.style.display = 'none';
+          }
+        }, 100); // match transition duration
+      }
+    });
+
+    const emptyState = document.getElementById('res-empty-state');
+    const emptyText = document.getElementById('res-empty-text');
+    if (visibleCount === 0) {
+      setTimeout(() => {
+         emptyState.style.display = 'flex';
+         emptyText.innerText = query ? `No resources found for '${query}'` : 'No resources found';
+      }, 100);
+    } else {
+      emptyState.style.display = 'none';
     }
   };
 
-  window.filterResources = function() {
-    const query = document.getElementById('res-search-input').value.toLowerCase();
-    const container = document.getElementById('res-grid-container');
-    
-    let filteredResources = resources;
-    if (activeType !== 'All Resources') {
-      filteredResources = resources.filter(r => r.type === activeType);
-    }
-    
-    if (query) {
-      filteredResources = filteredResources.filter(r => 
-        r.title.toLowerCase().includes(query) || 
-        r.desc.toLowerCase().includes(query) ||
-        r.tags.some(t => t.toLowerCase().includes(query))
-      );
-    }
-    
-    // Re-render just the grid
-    if (container) {
-      container.innerHTML = `
-        <div style="margin-bottom: 16px; font-size: 12px; color: var(--text-muted);">
-          ${filteredResources.length} of ${resources.length} resources - in ${activeType.toLowerCase()}
-        </div>
-        <div class="res-grid">
-          ${filteredResources.map(res => {
-            const typeColor = resourceCategories.find(c => c.name === res.type)?.color || 'var(--accent-primary)';
-            return `
-              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="res-card">
-                <div class="res-card-img" style="background: url('${res.img}'); background-size: cover; background-position: center;"></div>
-                <div class="res-card-body">
-                  <div class="res-card-title">${res.title}</div>
-                  <div class="res-card-desc">${res.desc}</div>
-                  <div class="res-card-footer">
-                    <div class="res-tags">
-                      <span class="res-tag res-tag-primary" style="background: ${typeColor}20; color: ${typeColor};">${res.type}</span>
-                      ${res.tags.slice(0, 2).map(tag => `<span class="res-tag">${tag}</span>`).join('')}
-                      ${res.tags.length > 2 ? `<span class="res-tag">+${res.tags.length - 2}</span>` : ''}
-                    </div>
-                    <span class="iconify res-link-icon" data-icon="solar:square-top-down-linear"></span>
-                  </div>
-                </div>
-              </a>
-            `;
-          }).join('')}
-        </div>
-      `;
-      if (window.Iconify) window.Iconify.scan(container);
-    }
-  };
-
-  return { render, afterRender };
+  return { render, afterRender, getResources: () => resources, getCategories: () => resourceCategories };
 })();

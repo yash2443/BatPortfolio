@@ -43,8 +43,21 @@ const ThemeController = (() => {
     return next;
   }
 
+  function updateAccentGlow(hex) {
+    if (!hex || hex.length < 7) return;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    document.documentElement.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.15)`);
+    document.documentElement.style.setProperty('--accent-glow-soft', `rgba(${r}, ${g}, ${b}, 0.05)`);
+  }
+
   function init() {
     set(getPreferred());
+    
+    // Initialize accent glow
+    const savedAccent = localStorage.getItem('bat24-accent') || '#a78bfa';
+    updateAccentGlow(savedAccent);
 
     // Listen for system preference changes
     window
@@ -56,7 +69,7 @@ const ThemeController = (() => {
       });
   }
 
-  return { init, toggle, set, getPreferred };
+  return { init, toggle, set, getPreferred, updateAccentGlow };
 })();
 
 // Initialize theme immediately

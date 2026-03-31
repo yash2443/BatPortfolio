@@ -4,6 +4,7 @@
 
 const AudioEnhancer = (() => {
   let audioCtx = null;
+  let isMuted = localStorage.getItem('bat24-audio-muted') === 'true';
   // A minor pentatonic scale (soothing, pleasant, no dissonant tension)
   // Frequencies corresponding to: C4, D4, E4, G4, A4, C5, D5, E5, G5, A5
   const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
@@ -19,6 +20,7 @@ const AudioEnhancer = (() => {
   }
 
   function playPianoNote() {
+    if (isMuted) return;
     const ctx = getAudioContext();
     if (!ctx) return;
 
@@ -72,13 +74,33 @@ const AudioEnhancer = (() => {
   }
 
   function init() {
-    // We attach a listener to the document to handle all hover events
+    const muteBtn = document.getElementById('audio-mute-btn');
+    if (muteBtn) {
+      if (isMuted) {
+        muteBtn.classList.add('muted');
+        const icon = muteBtn.querySelector('.iconify');
+        if (icon) icon.setAttribute('data-icon', 'solar:volume-cross-linear');
+      }
+
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        localStorage.setItem('bat24-audio-muted', isMuted);
+        
+        const icon = muteBtn.querySelector('.iconify');
+        if (isMuted) {
+          muteBtn.classList.add('muted');
+          if (icon) icon.setAttribute('data-icon', 'solar:volume-cross-linear');
+        } else {
+          muteBtn.classList.remove('muted');
+          if (icon) icon.setAttribute('data-icon', 'solar:volume-loud-linear');
+        }
+      });
+    }
+
     document.addEventListener('mouseover', (e) => {
-      // Find the closest parent (or target itself) that acts as a card or widget
       const interactiveEl = e.target.closest('[class*="card"], [class*="widget"]');
       
       if (interactiveEl) {
-        // To prevent rapid firing when moving cursor inside the element's children,
         // we check if the element we are moving *from* is outside of our interactive element.
         if (!e.relatedTarget || !interactiveEl.contains(e.relatedTarget)) {
           playPianoNote();

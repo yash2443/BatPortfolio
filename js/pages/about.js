@@ -6,6 +6,7 @@ const AboutPage = (() => {
   function render() {
     return `
       <div class="about-page">
+        <div class="ios-page-title">About</div>
         <div class="about-header animate-in stagger-1">
           <p class="section-label">// About Me</p>
           <h1>Building the bridge between strategy and execution.</h1>
@@ -40,7 +41,7 @@ const AboutPage = (() => {
         <div class="about-section animate-in stagger-3">
           <h2>Experience</h2>
           <div class="timeline">
-            <div class="timeline-item">
+            <div class="timeline-item animate-on-scroll">
               <div class="timeline-dot"></div>
               <div class="timeline-year">Dec 2024 — PRESENT</div>
               <div class="timeline-role">Senior Officer, Product Operations</div>
@@ -63,7 +64,7 @@ const AboutPage = (() => {
           <h2>Select Projects</h2>
           <div class="projects-list">
             
-            <div class="project-list-item">
+            <div class="project-list-item animate-on-scroll">
               <div class="project-list-header">
                 <h3>Learn N Grow Discovery Hub</h3>
                 <span class="project-tag">Product Architecture</span>
@@ -77,7 +78,7 @@ const AboutPage = (() => {
               </div>
             </div>
 
-            <div class="project-list-item" onclick="window.open('https://swift-qr-app.web.app/', '_blank')" style="cursor:pointer;">
+            <div class="project-list-item animate-on-scroll" onclick="window.open('https://swift-qr-app.web.app/', '_blank')" style="cursor:pointer;">
               <div class="project-list-header">
                 <h3>SwiftQR App</h3>
                 <span class="project-tag" style="background:var(--bg-glass); border:1px solid var(--border-color); padding: 4px 8px; border-radius:4px; font-size:10px;">Full-Stack Web App</span>
@@ -91,7 +92,7 @@ const AboutPage = (() => {
               </div>
             </div>
 
-            <div class="project-list-item" onclick="window.open('https://etfirecalculator.web.app/', '_blank')" style="cursor:pointer;">
+            <div class="project-list-item animate-on-scroll" onclick="window.open('https://etfirecalculator.web.app/', '_blank')" style="cursor:pointer;">
               <div class="project-list-header">
                 <h3>FIRE Calculator</h3>
                 <span class="project-tag" style="background:var(--bg-glass); border:1px solid var(--border-color); padding: 4px 8px; border-radius:4px; font-size:10px;">Financial Tech</span>
@@ -102,7 +103,7 @@ const AboutPage = (() => {
               </div>
             </div>
 
-            <div class="project-list-item" onclick="window.open('https://etfibrecalculator.web.app/', '_blank')" style="cursor:pointer;">
+            <div class="project-list-item animate-on-scroll" onclick="window.open('https://etfibrecalculator.web.app/', '_blank')" style="cursor:pointer;">
               <div class="project-list-header">
                 <h3>FIBRE Planner</h3>
                 <span class="project-tag" style="background:var(--bg-glass); border:1px solid var(--border-color); padding: 4px 8px; border-radius:4px; font-size:10px;">Financial Tech</span>
@@ -120,17 +121,17 @@ const AboutPage = (() => {
         <div class="about-section animate-in stagger-5">
           <h2>Services</h2>
           <div class="skills-grid">
-            <div class="skill-card">
+            <div class="skill-card animate-on-scroll">
               <span class="iconify" data-icon="solar:rocket-bold-duotone" data-width="28"></span>
               <h3>Technical Product Management</h3>
               <p>Bridging the gap between business requirements and technical execution. Prototyping tools and leveraging AI-assisted workflows to ship faster.</p>
             </div>
-            <div class="skill-card">
+            <div class="skill-card animate-on-scroll">
               <span class="iconify" data-icon="solar:structure-bold-duotone" data-width="28"></span>
               <h3>Product Architecture</h3>
               <p>Designing logic and flows for new features—from wireframes to technical specs to shipped products.</p>
             </div>
-            <div class="skill-card">
+            <div class="skill-card animate-on-scroll">
               <span class="iconify" data-icon="solar:graph-up-bold-duotone" data-width="28"></span>
               <h3>Data-Driven Growth</h3>
               <p>Analyzing conversion funnels to find and fix revenue leaks, turning data into actionable strategies.</p>
@@ -172,6 +173,37 @@ const AboutPage = (() => {
                 <span class="tag">Financial Modeling</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="about-section contact-section animate-in stagger-9">
+          <h2>Get in Touch</h2>
+          <p class="about-intro-text" style="font-size: var(--fs-md); margin-top: -12px; margin-bottom: 24px; text-align: left;">
+            Open to product ops roles, collaborations, and interesting conversations.
+          </p>
+          <div class="contact-cards-container">
+            <a href="mailto:yashgupta2443@gmail.com" class="contact-method-card">
+              <span class="iconify" data-icon="solar:letter-bold-duotone" data-width="28"></span>
+              <div class="contact-method-info">
+                <span class="contact-method-label">Email</span>
+              </div>
+              <span class="iconify contact-method-arrow" data-icon="solar:arrow-right-outline" data-width="20"></span>
+            </a>
+            <a href="https://www.linkedin.com/in/yash2443/" target="_blank" rel="noopener noreferrer" class="contact-method-card">
+              <span class="iconify" data-icon="solar:linkedin-bold-duotone" data-width="28"></span>
+              <div class="contact-method-info">
+                <span class="contact-method-label">LinkedIn</span>
+              </div>
+              <span class="iconify contact-method-arrow" data-icon="solar:arrow-right-outline" data-width="20"></span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1AKXLPGYN2buN0F1iNOJc_2KvqRKjVwhZ" target="_blank" rel="noopener noreferrer" class="contact-method-card">
+              <span class="iconify" data-icon="solar:document-text-bold-duotone" data-width="28"></span>
+              <div class="contact-method-info">
+                <span class="contact-method-label">Resume</span>
+              </div>
+              <span class="iconify contact-method-arrow" data-icon="solar:arrow-right-outline" data-width="20"></span>
+            </a>
           </div>
         </div>
 
@@ -292,8 +324,7 @@ const AboutPage = (() => {
                   <span class="iconify play-icon" data-icon="solar:play-bold" data-width="20"></span>
                   <span class="iconify pause-icon" data-icon="solar:pause-bold" data-width="20" style="display:none;"></span>
                 </button>
-                <!-- Invisible Iframe Holder -->
-                <div class="yt-iframe-container"></div>
+
               </div>
             `).join('')}
           </div>
@@ -314,6 +345,26 @@ const AboutPage = (() => {
   function afterRender(container) {
     if (window.Iconify) {
       window.Iconify.scan(container);
+    }
+
+    // Animate Metrics
+    const metrics = container.querySelectorAll('.metric-value');
+    if (metrics.length >= 3 && window.AnimationController) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            AnimationController.countUp(metrics[0], 4, 1800);
+            setTimeout(() => { metrics[0].textContent = '4x'; }, 1850);
+            
+            AnimationController.countUp(metrics[1], 10, 1600);
+            setTimeout(() => { metrics[1].textContent = '10+'; }, 1650);
+            
+            AnimationController.typewriter(metrics[2], "₹1L+", 60);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      metrics.forEach(m => observer.observe(m));
     }
 
     // Stagger timeline items
@@ -366,20 +417,20 @@ const AboutPage = (() => {
     window.toggleYTPlay = function(e, btn, videoId, start) {
       e.stopPropagation();
       const card = btn.closest('.yt-music-card');
-      const container = card.querySelector('.yt-iframe-container');
       const playIcon = btn.querySelector('.play-icon');
       const pauseIcon = btn.querySelector('.pause-icon');
       
       if (card.classList.contains('playing')) {
-          // Pause (Destroy iframe)
-          container.innerHTML = '';
+          // Pause
+          if (window.YTPlayerManager) window.YTPlayerManager.pause();
           card.classList.remove('playing');
           playIcon.style.display = 'block';
           pauseIcon.style.display = 'none';
+          // Remove dock indicator
+          if (window.DockController) window.DockController.setNowPlaying(false);
       } else {
           // Stop all other cards
           document.querySelectorAll('.yt-music-card.playing').forEach(c => {
-              c.querySelector('.yt-iframe-container').innerHTML = '';
               c.classList.remove('playing');
               const cPlay = c.querySelector('.play-icon');
               const cPause = c.querySelector('.pause-icon');
@@ -388,12 +439,29 @@ const AboutPage = (() => {
           });
           
           // Play current video
-          container.innerHTML = `<iframe width="10" height="10" src="https://www.youtube-nocookie.com/embed/${videoId}?start=${start}&autoplay=1&enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          if (window.YTPlayerManager) window.YTPlayerManager.play(videoId, start);
           card.classList.add('playing');
           playIcon.style.display = 'none';
           pauseIcon.style.display = 'block';
+          // Add dock indicator
+          if (window.DockController) window.DockController.setNowPlaying(true);
       }
     };
+
+    if (window.AnimationController && AnimationController.observeElements) {
+      AnimationController.observeElements(container);
+    }
+
+    // iOS large title scroll behavior (mobile only)
+    if (window.innerWidth <= 768) {
+      const scrollEl = container.querySelector('.page-content') || container;
+      const title = container.querySelector('.ios-page-title');
+      if (scrollEl && title) {
+        scrollEl.addEventListener('scroll', () => {
+          title.classList.toggle('scrolled', scrollEl.scrollTop > 40);
+        }, { passive: true });
+      }
+    }
   }
 
   return { render, afterRender };

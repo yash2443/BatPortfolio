@@ -125,15 +125,7 @@
   }
 }
 
-/* --- Glow Pulse --- */
-@keyframes glowPulse {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(167, 139, 250, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(167, 139, 250, 0.25);
-  }
-}
+
 
 /* --- Typewriter cursor --- */
 @keyframes blinkCursor {
@@ -219,7 +211,7 @@
   height: 600px;
   top: -200px;
   right: -200px;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
   border-radius: 50%;
   animation: float 12s ease-in-out infinite;
 }
@@ -231,7 +223,7 @@
   height: 500px;
   bottom: -150px;
   left: -150px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.05) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--accent-glow-soft) 0%, transparent 70%);
   border-radius: 50%;
   animation: float 15s ease-in-out infinite reverse;
 }
@@ -242,6 +234,120 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(167, 139, 250, 0.03) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-glow-soft) 0%, transparent 60%);
   z-index: 0;
+}
+
+/* ============================================
+   View Transition API (progressive enhancement)
+   ============================================ */
+::view-transition-old(root) {
+  animation: vtFadeOut 0.25s ease both;
+}
+::view-transition-new(root) {
+  animation: vtFadeIn 0.3s ease both;
+}
+
+@keyframes vtFadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* ============================================
+   Keyboard Shortcuts Overlay
+   ============================================ */
+.shortcuts-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.shortcuts-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.shortcuts-panel {
+  background: var(--bg-secondary, #1e1e1e);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 32px;
+  min-width: 380px;
+  max-width: 90vw;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform: scale(0.96);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shortcuts-overlay.active .shortcuts-panel {
+  transform: scale(1);
+}
+
+.shortcuts-panel h2 {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shortcuts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.shortcut-row span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.shortcut-keys {
+  display: flex;
+  gap: 4px;
+}
+
+.shortcut-keys kbd {
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  min-width: 24px;
+  text-align: center;
+}
+
+[data-theme="light"] .shortcut-keys kbd {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
 }

@@ -7,6 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🦇</text></svg>" />
 
     <!-- SEO Meta Tags -->
     <title>BAT24 (Yash Gupta)</title>
@@ -30,6 +31,7 @@
     />
     <meta property="og:site_name" content="BAT24 (Yash Gupta)" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=1200&auto=format&fit=crop" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -71,14 +73,44 @@
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles/main.css?v=6" />
-    <link rel="stylesheet" href="styles/macos.css?v=6" />
-    <link rel="stylesheet" href="styles/dock.css?v=6" />
-    <link rel="stylesheet" href="styles/pages.css?v=6" />
-    <link rel="stylesheet" href="styles/animations.css?v=6" />
-    <link rel="stylesheet" href="styles/responsive.css?v=6" />
+    <link rel="stylesheet" href="styles/main.css?v=7" />
+    <link rel="stylesheet" href="styles/macos.css?v=7" />
+    <link rel="stylesheet" href="styles/dock.css?v=7" />
+    <link rel="stylesheet" href="styles/pages.css?v=7" />
+    <link rel="stylesheet" href="styles/animations.css?v=7" />
+    <link rel="stylesheet" href="styles/responsive.css?v=7" />
   </head>
   <body>
+    <noscript>
+      <div style="
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 16px;
+      ">
+        <div style="font-size: 48px;">🦇</div>
+        <h1 style="font-size: 28px; font-weight: 600; margin: 0;">Yash Gupta — BAT24</h1>
+        <p style="font-size: 16px; color: #a1a1aa; max-width: 400px; line-height: 1.6; margin: 0;">
+          Product Operations &amp; Technical Strategist.<br/>
+          This portfolio requires JavaScript to run.
+        </p>
+        <div style="display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; justify-content: center;">
+          <a href="mailto:yashgupta2443@gmail.com" style="color: #a78bfa; text-decoration: none; font-size: 14px;">
+            ✉ yashgupta2443@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/yashgupta2443" target="_blank" rel="noopener" style="color: #a78bfa; text-decoration: none; font-size: 14px;">
+            in LinkedIn
+          </a>
+        </div>
+      </div>
+    </noscript>
     <!-- macOS Desktop Wallpaper -->
     <div class="macos-wallpaper"></div>
 
@@ -96,6 +128,17 @@
           <span class="menubar-app-name">BAT24</span>
         </div>
         <div class="menubar-right">
+          <button
+            class="menubar-icon"
+            id="shortcuts-btn"
+            title="Keyboard Shortcuts (⌘/)"
+          >
+            <span
+              class="iconify"
+              data-icon="solar:keyboard-linear"
+              data-width="14"
+            ></span>
+          </button>
           <button
             class="menubar-icon"
             id="spotlight-btn"
@@ -117,6 +160,9 @@
               data-icon="solar:slider-horizontal-linear"
               data-width="14"
             ></span>
+          </button>
+          <button class="menubar-icon" id="audio-mute-btn" title="Toggle Sound">
+            <span class="iconify" data-icon="solar:volume-loud-linear"></span>
           </button>
           <button class="menubar-icon menubar-wifi">
             <span
@@ -351,17 +397,37 @@
       </nav>
     </div>
 
+    <!-- Keyboard Shortcuts Overlay -->
+    <div class="shortcuts-overlay" id="shortcuts-overlay">
+      <div class="shortcuts-panel">
+        <h2><span class="iconify" data-icon="solar:keyboard-bold-duotone" data-width="22"></span> Keyboard Shortcuts</h2>
+        <div class="shortcuts-grid">
+          <div class="shortcut-row"><span>Spotlight Search</span><div class="shortcut-keys"><kbd>⌘</kbd><kbd>K</kbd></div></div>
+          <div class="shortcut-row"><span>Shortcuts Panel</span><div class="shortcut-keys"><kbd>⌘</kbd><kbd>/</kbd></div></div>
+          <div class="shortcut-row"><span>Home</span><div class="shortcut-keys"><kbd>1</kbd></div></div>
+          <div class="shortcut-row"><span>About</span><div class="shortcut-keys"><kbd>2</kbd></div></div>
+          <div class="shortcut-row"><span>Work</span><div class="shortcut-keys"><kbd>3</kbd></div></div>
+          <div class="shortcut-row"><span>Resources</span><div class="shortcut-keys"><kbd>4</kbd></div></div>
+          <div class="shortcut-row"><span>Settings</span><div class="shortcut-keys"><kbd>5</kbd></div></div>
+          <div class="shortcut-row"><span>Close Overlay</span><div class="shortcut-keys"><kbd>ESC</kbd></div></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Scripts -->
-    <script src="js/theme.js?v=6"></script>
-    <script src="js/dock.js?v=6"></script>
-    <script src="js/animations.js?v=6"></script>
-    <script src="js/pages/home.js?v=6"></script>
-    <script src="js/pages/about.js?v=6"></script>
-    <script src="js/pages/work.js?v=6"></script>
-    <script src="js/pages/resources.js?v=6"></script>
-    <script src="js/pages/settings.js?v=6"></script>
-    <script src="js/audio.js?v=6"></script>
-    <script src="js/app.js?v=6"></script>
-    <script src="js/macos.js?v=6"></script>
+    <script src="js/youtube.js?v=7"></script>
+    <script src="js/theme.js?v=7"></script>
+    <script src="js/dock.js?v=7"></script>
+    <script src="js/animations.js?v=7"></script>
+    <script src="js/pages/home.js?v=7"></script>
+    <script src="js/pages/about.js?v=7"></script>
+    <script src="js/pages/work.js?v=7"></script>
+    <script src="js/pages/resources.js?v=7"></script>
+    <script src="js/pages/settings.js?v=7"></script>
+    <script src="js/pages/playground.js?v=7"></script>
+    <script src="js/audio.js?v=7"></script>
+    <script src="js/app.js?v=7"></script>
+    <script src="js/macos.js?v=7"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
   </body>
 </html>

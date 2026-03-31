@@ -38,6 +38,12 @@ const AnimationController = (() => {
 
   // Typewriter effect
   function typewriter(element, text, speed = 50) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      element.textContent = text;
+      element.style.visibility = 'visible';
+      return Promise.resolve();
+    }
     return new Promise(resolve => {
       let i = 0;
       element.textContent = '';
@@ -58,6 +64,11 @@ const AnimationController = (() => {
 
   // Counter animation
   function countUp(element, target, duration = 2000) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      element.textContent = target;
+      return;
+    }
     let start = 0;
     const startTime = performance.now();
     

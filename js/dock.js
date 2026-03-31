@@ -5,6 +5,7 @@
 const DockController = (() => {
   let dockItems = [];
   let onNavigate = null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function init(navigateCallback) {
     onNavigate = navigateCallback;
@@ -17,10 +18,12 @@ const DockController = (() => {
       item.addEventListener('click', () => {
         const page = item.getAttribute('data-page');
         if (page && onNavigate) {
-          // macOS dock bounce
-          item.classList.add('bouncing');
-          setTimeout(() => item.classList.remove('bouncing'), 700);
-          
+          if (typeof haptic === 'function') haptic(8);
+          // Bounce only on desktop — iOS uses opacity flash (handled by :active CSS)
+          if (window.innerWidth > 768 && !prefersReducedMotion) {
+            item.classList.add('bouncing');
+            setTimeout(() => item.classList.remove('bouncing'), 700);
+          }
           setActive(page);
           onNavigate(page);
         }
@@ -30,8 +33,10 @@ const DockController = (() => {
     // Theme toggle with bounce
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
-        themeToggle.classList.add('bouncing');
-        setTimeout(() => themeToggle.classList.remove('bouncing'), 700);
+        if (window.innerWidth > 768 && !prefersReducedMotion) {
+          themeToggle.classList.add('bouncing');
+          setTimeout(() => themeToggle.classList.remove('bouncing'), 700);
+        }
         ThemeController.toggle();
         
         // Sync Control Center dark mode tile
@@ -43,35 +48,34 @@ const DockController = (() => {
       });
     }
 
-    // Hover magnification effect
+    // Hover magnification effect — desktop only
     const dockContainer = dock.querySelector('.dock-items');
     const allItems = dockContainer.querySelectorAll('.dock-item');
 
-    dockContainer.addEventListener('mousemove', (e) => {
-      allItems.forEach((item, index) => {
-        const rect = item.getBoundingClientRect();
-        const center = rect.left + rect.width / 2;
-        const distance = Math.abs(e.clientX - center);
-        const maxDist = 120;
-
-        // Remove all magnify classes
-        item.classList.remove('dock-magnify-0', 'dock-magnify-1', 'dock-magnify-2');
-
-        if (distance < 30) {
-          item.classList.add('dock-magnify-2');
-        } else if (distance < 60) {
-          item.classList.add('dock-magnify-1');
-        } else if (distance < maxDist) {
-          item.classList.add('dock-magnify-0');
-        }
+    if (window.innerWidth > 768) {
+      dockContainer.addEventListener('mousemove', (e) => {
+        allItems.forEach((item) => {
+          const rect = item.getBoundingClientRect();
+          const center = rect.left + rect.width / 2;
+          const distance = Math.abs(e.clientX - center);
+          const maxDist = 100;
+          // Smooth falloff: 1.0 at cursor center, 1.0 at maxDist edge
+          const proximity = Math.max(0, 1 - distance / maxDist);
+          // Ease the curve with a power function for a natural feel
+          const scale = 1 + 0.55 * Math.pow(proximity, 1.8);
+          const translateY = -10 * Math.pow(proximity, 1.8);
+          item.style.setProperty('--dock-scale', scale);
+          item.style.setProperty('--dock-ty', `${translateY}px`);
+        });
       });
-    });
 
-    dockContainer.addEventListener('mouseleave', () => {
-      allItems.forEach(item => {
-        item.classList.remove('dock-magnify-0', 'dock-magnify-1', 'dock-magnify-2');
+      dockContainer.addEventListener('mouseleave', () => {
+        allItems.forEach(item => {
+          item.style.setProperty('--dock-scale', 1);
+          item.style.setProperty('--dock-ty', '0px');
+        });
       });
-    });
+    }
   }
 
   function setActive(page) {
@@ -81,5 +85,15 @@ const DockController = (() => {
     });
   }
 
-  return { init, setActive };
+  function setNowPlaying(isPlaying) {
+    const aboutBtn = document.querySelector('.dock-item[data-page="about"]');
+    if (!aboutBtn) return;
+    if (isPlaying) {
+      aboutBtn.classList.add('now-playing');
+    } else {
+      aboutBtn.classList.remove('now-playing');
+    }
+  }
+
+  return { init, setActive, setNowPlaying };
 })();

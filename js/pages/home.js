@@ -3,6 +3,8 @@
    ============================================ */
 
 const HomePage = (() => {
+  let _dragCleanupFns = [];
+
   // Load saved notes from localStorage
   function getSavedNotes() {
     try {
@@ -29,8 +31,17 @@ const HomePage = (() => {
   }
 
   function render() {
+    const _now = new Date();
+    const _hh = _now.getHours().toString().padStart(2, '0');
+    const _mm = _now.getMinutes().toString().padStart(2, '0');
+    const _ss = _now.getSeconds().toString().padStart(2, '0');
+    const _days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    const _day = _days[_now.getDay()];
+    const _date = `${(_now.getMonth()+1).toString().padStart(2,'0')}/${_now.getDate().toString().padStart(2,'0')}`;
+
     return `
       <div class="home-bento animate-in stagger-1" id="home-bento-grid">
+        <div class="ios-page-title">Home</div>
         <div class="bento-col bento-col-main">
           
           <div class="bento-widget profile-widget" data-widget-id="profile-widget">
@@ -54,10 +65,10 @@ const HomePage = (() => {
                 </div>
               </div>
               <div class="profile-actions">
-                <button class="btn-chat" onclick="AppController.navigateTo('about')">
+                <button class="btn-chat" onclick="haptic(8); AppController.navigateTo('about'); setTimeout(() => { document.querySelector('.contact-section')?.scrollIntoView({ behavior: 'smooth' }); }, 400);">
                   <span class="iconify" data-icon="solar:chat-round-dots-bold"></span> Let's chat
                 </button>
-                <a href="https://linkedin.com" target="_blank" class="btn-linkedin">
+                <a href="https://www.linkedin.com/in/yash2443/" target="_blank" class="btn-linkedin">
                   in LinkedIn
                 </a>
               </div>
@@ -91,27 +102,27 @@ const HomePage = (() => {
                      <span class="iconify pause-icon" data-icon="solar:pause-circle-bold" style="display:none;"></span>
                    </button>
                  </div>
-                 <div class="home-yt-iframe-container" style="display:none;"></div>
+
               </div>
             </div>
           </div>
           
-          <div class="desktop-apps-wrap" data-widget-id="desktop-apps">
+          <div class="desktop-apps-wrap animate-on-scroll" data-widget-id="desktop-apps">
             <div class="drag-handle"><span class="iconify" data-icon="solar:hamburger-menu-linear" data-width="16"></span></div>
             <div class="desktop-apps">
-              <div class="desktop-app" onclick="AppController.navigateTo('settings')">
+              <div class="desktop-app" onclick="haptic(8); AppController.navigateTo('settings')">
                 <div class="app-icon" style="background: rgba(255,255,255,0.1); color: #fff;"><span class="iconify" data-icon="solar:settings-bold"></span></div>
                 <span>Settings</span>
               </div>
-              <div class="desktop-app" onclick="AppController.navigateTo('work')">
+              <div class="desktop-app" onclick="haptic(8); AppController.navigateTo('work')">
                 <div class="app-icon" style="background: #f59e0b; color: #fff;"><span class="iconify" data-icon="solar:folder-with-files-bold"></span></div>
                 <span>Library</span>
               </div>
-              <div class="desktop-app" onclick="AppController.navigateTo('about')">
+              <div class="desktop-app" onclick="haptic(8); AppController.navigateTo('about')">
                 <div class="app-icon" style="background: #34d399; color: #fff;"><span class="iconify" data-icon="solar:gallery-bold"></span></div>
                 <span>Portfolio</span>
               </div>
-              <div class="desktop-app" onclick="if(window.nextWallpaper) window.nextWallpaper()">
+              <div class="desktop-app" onclick="haptic(8); if(window.nextWallpaper) window.nextWallpaper()">
                 <div class="app-icon" style="background: #8b5cf6; color: #fff;"><span class="iconify" data-icon="solar:wallpaper-bold"></span></div>
                 <span>Wallpaper</span>
               </div>
@@ -129,28 +140,16 @@ const HomePage = (() => {
             </div>
             <div class="time-body">
               <div class="time-date">
-                <span class="day">MON</span>
-                <span class="date">02/23</span>
+                <span class="day">${_day}</span>
+                <span class="date">${_date}</span>
               </div>
               <div class="time-clock" id="bento-clock">
-                22<span class="colon">:</span>56<span class="colon">:</span>10
+                ${_hh}<span class="colon">:</span>${_mm}<span class="colon">:</span>${_ss}
               </div>
             </div>
           </div>
           
           <div class="bento-row">
-            <div class="bento-widget github-widget" data-widget-id="github-widget">
-              <div class="drag-handle"><span class="iconify" data-icon="solar:hamburger-menu-linear" data-width="16"></span></div>
-              <div class="widget-header">
-                <span class="widget-label"><span class="iconify" data-icon="mdi:github"></span> GITHUB</span>
-                <span class="widget-badge" style="background:rgba(255,255,255,0.06);">6 Mo</span>
-              </div>
-              <div class="github-stats">
-                <div class="github-count">1038</div>
-                <div class="github-label">contributions</div>
-                <div class="github-streak"><span class="iconify" data-icon="solar:fire-bold" style="color: #f59e0b;"></span> 8 day streak</div>
-              </div>
-            </div>
             <div class="bento-widget sticky-widget" data-widget-id="sticky-widget">
               <div class="drag-handle sticky-drag-handle"><span class="iconify" data-icon="solar:hamburger-menu-linear" data-width="16"></span></div>
               <div class="sticky-header">
@@ -326,7 +325,7 @@ const HomePage = (() => {
         document.body.style.userSelect = 'none';
       });
 
-      document.addEventListener('mousemove', (e) => {
+      const onMouseMove = (e) => {
         if (!isDragging) return;
 
         const dx = e.clientX - startX;
@@ -350,9 +349,9 @@ const HomePage = (() => {
 
         widget.style.left = newLeft + 'px';
         widget.style.top = newTop + 'px';
-      });
+      };
 
-      document.addEventListener('mouseup', () => {
+      const onMouseUp = () => {
         if (!isDragging) return;
         isDragging = false;
 
@@ -366,7 +365,14 @@ const HomePage = (() => {
 
         // Reset hasMoved after a tick so the click event can check it
         setTimeout(() => { hasMoved = false; }, 50);
-      });
+      };
+
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+      _dragCleanupFns.push(
+        () => document.removeEventListener('mousemove', onMouseMove),
+        () => document.removeEventListener('mouseup', onMouseUp)
+      );
 
       // Touch drag
       handle.addEventListener('touchstart', (e) => {
@@ -438,27 +444,67 @@ const HomePage = (() => {
   }
 
   function handleCollision(widget, widgets) {
-      if (!widget.classList.contains('widget-free-placed')) return;
-      let collision = true;
-      let maxTries = 10;
-      while(collision && maxTries > 0) {
-          collision = false;
-          const rect1 = widget.getBoundingClientRect();
-          widgets.forEach(other => {
-              if(other === widget || !other.classList.contains('widget-free-placed')) return;
-              const rect2 = other.getBoundingClientRect();
-              // Check overlap with a 10px spacing buffer
-              if (!(rect1.right + 10 < rect2.left || 
-                    rect1.left - 10 > rect2.right || 
-                    rect1.bottom + 10 < rect2.top || 
-                    rect1.top - 10 > rect2.bottom)) {
-                  // Push the dragged widget down
-                  widget.style.top = (rect2.bottom + 15) + 'px';
-                  collision = true;
-              }
-          });
-          maxTries--;
+    if (!widget.classList.contains('widget-free-placed')) return;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const menubarH = 32; // height of macOS menu bar
+
+    let tries = 0;
+    const maxTries = 20;
+    let hasCollision = true;
+
+    while (hasCollision && tries < maxTries) {
+      hasCollision = false;
+      tries++;
+
+      const rect1 = widget.getBoundingClientRect();
+      const wLeft = parseFloat(widget.style.left);
+      const wTop = parseFloat(widget.style.top);
+
+      for (const other of widgets) {
+        if (other === widget || !other.classList.contains('widget-free-placed')) continue;
+
+        const rect2 = other.getBoundingClientRect();
+        const gap = 12;
+
+        const overlapX = rect1.right + gap > rect2.left && rect1.left - gap < rect2.right;
+        const overlapY = rect1.bottom + gap > rect2.top && rect1.top - gap < rect2.bottom;
+
+        if (overlapX && overlapY) {
+          hasCollision = true;
+
+          // Calculate push distances in each direction
+          const pushDown  = rect2.bottom + gap - rect1.top;
+          const pushRight = rect2.right + gap - rect1.left;
+          const pushUp    = rect1.bottom + gap - rect2.top;
+          const pushLeft  = rect1.right + gap - rect2.left;
+
+          // Pick the smallest push distance (least disruptive)
+          const min = Math.min(pushDown, pushRight, pushUp, pushLeft);
+
+          if (min === pushDown)       widget.style.top  = (wTop  + pushDown)  + 'px';
+          else if (min === pushRight) widget.style.left = (wLeft + pushRight) + 'px';
+          else if (min === pushUp)    widget.style.top  = (wTop  - pushUp)    + 'px';
+          else                        widget.style.left = (wLeft - pushLeft)  + 'px';
+
+          break; // Re-evaluate from scratch after each push
+        }
       }
+    }
+
+    // Final clamp: ensure widget is always within viewport bounds
+    const finalRect = widget.getBoundingClientRect();
+    let finalLeft = parseFloat(widget.style.left);
+    let finalTop  = parseFloat(widget.style.top);
+
+    if (finalRect.left < 0)           finalLeft -= finalRect.left;
+    if (finalRect.top < menubarH)     finalTop  += (menubarH - finalRect.top);
+    if (finalRect.right > vw)         finalLeft -= (finalRect.right - vw);
+    if (finalRect.bottom > vh - 80)   finalTop  -= (finalRect.bottom - (vh - 80)); // 80 = dock height
+
+    widget.style.left = finalLeft + 'px';
+    widget.style.top  = finalTop  + 'px';
   }
 
   function applyFreePosition(widget, pos) {
@@ -495,32 +541,60 @@ const HomePage = (() => {
     window.bentoClockInterval = setInterval(updateClock, 1000);
 
     initStickyNotes();
-    initFreeFormDrag();
+
+    // Drag is desktop-only: touch devices get a static stacked layout
+    if (window.innerWidth > 768) {
+      initFreeFormDrag();
+    }
 
     window.toggleHomeYTPlay = function(e, btn, videoId, start) {
       e.stopPropagation();
       const card = btn.closest('.listening-content');
-      const iframeContainer = card.querySelector('.home-yt-iframe-container');
       const playIcon = btn.querySelector('.play-icon');
       const pauseIcon = btn.querySelector('.pause-icon');
       const btnText = btn.querySelector('.btn-text');
       
       if (card.classList.contains('playing')) {
-          iframeContainer.innerHTML = '';
+          if (window.YTPlayerManager) window.YTPlayerManager.pause();
           card.classList.remove('playing');
           playIcon.style.display = 'inline-block';
           pauseIcon.style.display = 'none';
           if(btnText) btnText.innerText = 'Listen';
+          if (window.DockController) window.DockController.setNowPlaying(false);
       } else {
-          // Changed src to use specific start, autoplay, and origin so script starts much faster.
-          iframeContainer.innerHTML = `<iframe width="10" height="10" src="https://www.youtube-nocookie.com/embed/${videoId}?start=${start}&autoplay=1&enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          if (window.YTPlayerManager) window.YTPlayerManager.play(videoId, start);
           card.classList.add('playing');
           playIcon.style.display = 'none';
           pauseIcon.style.display = 'inline-block';
           if(btnText) btnText.innerText = 'Playing';
+          if (window.DockController) window.DockController.setNowPlaying(true);
       }
     };
+
+    if (window.AnimationController && AnimationController.observeElements) {
+      AnimationController.observeElements(container);
+    }
+
+    // iOS large title scroll behavior (mobile only)
+    if (window.innerWidth <= 768) {
+      const scrollEl = container.querySelector('.page-content') || container;
+      const title = container.querySelector('.ios-page-title');
+      if (scrollEl && title) {
+        scrollEl.addEventListener('scroll', () => {
+          title.classList.toggle('scrolled', scrollEl.scrollTop > 40);
+        }, { passive: true });
+      }
+    }
   }
 
-  return { render, afterRender };
+  function cleanup() {
+    _dragCleanupFns.forEach(fn => fn());
+    _dragCleanupFns = [];
+    if (window.bentoClockInterval) {
+      clearInterval(window.bentoClockInterval);
+      window.bentoClockInterval = null;
+    }
+  }
+
+  return { render, afterRender, cleanup };
 })();

@@ -4,7 +4,7 @@
 
 const MacOSController = (() => {
   // Spotlight search data
-  const searchItems = [
+  const baseSearchItems = [
     { title: 'Home', subtitle: 'Main page', icon: 'solar:home-2-bold-duotone', page: 'home', key: '1' },
     { title: 'About', subtitle: 'Bio, skills & timeline', icon: 'solar:user-bold-duotone', page: 'about', key: '2' },
     { title: 'Work', subtitle: 'Selected projects', icon: 'solar:case-round-bold-duotone', page: 'work', key: '3' },
@@ -18,16 +18,54 @@ const MacOSController = (() => {
     { title: 'Resume', subtitle: 'Download resume — About page', icon: 'solar:document-text-bold', page: 'about' },
   ];
 
+  let searchItems = [...baseSearchItems];
+
+  function buildSearchIndex() {
+    searchItems = [...baseSearchItems];
+    
+    // Add Projects
+    if (typeof WorkPage !== 'undefined' && WorkPage.getProjects) {
+       const projects = WorkPage.getProjects();
+       projects.forEach(p => {
+         searchItems.push({
+           title: p.title,
+           subtitle: "Project — Work page",
+           icon: p.icon || 'solar:folder-with-files-bold-duotone',
+           action: () => { AppController.navigateTo('work'); setTimeout(() => { if(typeof WorkPage.openProject === 'function') WorkPage.openProject(p.id); }, 150); },
+           tags: p.tags ? p.tags.join(' ') : '',
+           description: p.description
+         });
+       });
+    }
+
+    // Add Resources
+    if (typeof ResourcesPage !== 'undefined' && ResourcesPage.getResources) {
+       const res = ResourcesPage.getResources();
+       res.forEach(r => {
+         searchItems.push({
+           title: r.title,
+           subtitle: "Resource — Resources page",
+           icon: 'solar:bookmark-bold-duotone',
+           action: () => { AppController.navigateTo('resources'); },
+           tags: r.tags ? r.tags.join(' ') : '',
+           description: r.desc
+         });
+       });
+    }
+  }
+
   let selectedIndex = 0;
   let isWindowMaximized = false;
 
   function init() {
+    buildSearchIndex();
     initClock();
     initSpotlight();
     initControlCenter();
     initTrafficLights();
     initWallpaper();
     initSettingsOnLoad();
+    initShortcutsOverlay();
   }
 
   // --- Settings Init ---
@@ -60,9 +98,16 @@ const MacOSController = (() => {
   function applyWallpaper(wp) {
     const el = document.querySelector('.macos-wallpaper');
     if (el) {
-      // Add crossfade
       el.style.transition = 'background-image 1s ease-in-out';
-      el.style.backgroundImage = `url('public/Wallpaper/${encodeURIComponent(wp).replace(/'/g, "%27")}')`;
+      
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const mobileBg = isDark 
+        ? "url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop')" 
+        : "url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=800&auto=format&fit=crop')";
+        
+      el.style.setProperty('--desktop-bg', `url('public/Wallpaper/${encodeURIComponent(wp).replace(/'/g, "%27")}')`);
+      el.style.setProperty('--mobile-bg', mobileBg);
+      el.style.backgroundImage = 'var(--current-bg)';
     }
   }
 
@@ -133,7 +178,7 @@ const MacOSController = (() => {
       overlay.classList.add('active');
       input.value = '';
       selectedIndex = 0;
-      renderResults(searchItems);
+      renderResults(searchItems, '');
       setTimeout(() => input.focus(), 100);
     }
 
@@ -167,15 +212,18 @@ const MacOSController = (() => {
     input.addEventListener('input', () => {
       const query = input.value.toLowerCase().trim();
       if (!query) {
-        renderResults(searchItems);
+        renderResults(searchItems, '');
         return;
       }
-      const filtered = searchItems.filter(item =>
-        item.title.toLowerCase().includes(query) ||
-        item.subtitle.toLowerCase().includes(query)
-      );
+      const filtered = searchItems.filter(item => {
+        const t = item.title.toLowerCase();
+        const s = item.subtitle ? item.subtitle.toLowerCase() : '';
+        const tags = item.tags ? item.tags.toLowerCase() : '';
+        const desc = item.description ? item.description.toLowerCase() : '';
+        return t.includes(query) || s.includes(query) || tags.includes(query) || desc.includes(query);
+      });
       selectedIndex = 0;
-      renderResults(filtered);
+      renderResults(filtered, query);
     });
 
     input.addEventListener('keydown', (e) => {
@@ -194,7 +242,14 @@ const MacOSController = (() => {
       }
     });
 
-    function renderResults(items) {
+    function renderResults(items, currentQuery = '') {
+      function highlight(text, q) {
+        if (!text || !q) return text || '';
+        const idx = text.toLowerCase().indexOf(q.toLowerCase());
+        if (idx === -1) return text;
+        return text.substring(0, idx) + '<mark style="background: var(--accent-primary); color: #000; border-radius: 2px; padding: 0 2px;">' + text.substring(idx, idx + q.length) + '</mark>' + text.substring(idx + q.length);
+      }
+
       if (items.length === 0) {
         results.innerHTML = `
           <div style="padding: 40px 18px; text-align: center; color: var(--text-muted); font-size: 14px;">
@@ -208,8 +263,8 @@ const MacOSController = (() => {
             <span class="iconify" data-icon="${item.icon}" data-width="18"></span>
           </div>
           <div class="spotlight-result-text">
-            <div class="spotlight-result-title">${item.title}</div>
-            <div class="spotlight-result-subtitle">${item.subtitle}</div>
+            <div class="spotlight-result-title">${highlight(item.title, currentQuery)}</div>
+            <div class="spotlight-result-subtitle">${highlight(item.subtitle, currentQuery)}</div>
           </div>
           ${item.key ? `<span class="spotlight-result-key">⌘${item.key}</span>` : ''}
         </div>
@@ -223,6 +278,8 @@ const MacOSController = (() => {
           closeSpotlight();
           if (item.action === 'theme') {
             ThemeController.toggle();
+          } else if (typeof item.action === 'function') {
+            item.action();
           } else if (item.page && typeof AppController !== 'undefined') {
             AppController.navigateTo(item.page);
           }
@@ -237,6 +294,18 @@ const MacOSController = (() => {
       if (items[selectedIndex]) {
         items[selectedIndex].scrollIntoView({ block: 'nearest' });
       }
+    }
+    // Change 6: Keep spotlight above keyboard on mobile
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        if (overlay.classList.contains('active') && window.innerWidth <= 768) {
+          const keyboardHeight = window.innerHeight - window.visualViewport.height;
+          const container = overlay.querySelector('.spotlight-container');
+          if (container) {
+            container.style.paddingBottom = `${keyboardHeight + 8}px`;
+          }
+        }
+      });
     }
   }
 
@@ -269,6 +338,9 @@ const MacOSController = (() => {
 
   // --- Traffic Lights ---
   function initTrafficLights() {
+    // Traffic lights are desktop-only — no-op on mobile
+    if (window.innerWidth <= 768) return;
+
     const closeBtn = document.getElementById('tl-close-btn');
     const minimizeBtn = document.getElementById('tl-minimize-btn');
     const maximizeBtn = document.getElementById('tl-maximize-btn');
@@ -288,15 +360,22 @@ const MacOSController = (() => {
       }, true);
     }
 
-    // ---- MINIMIZE → go home ----
+    // ---- MINIMIZE → animate then go home ----
     if (minimizeBtn) {
       minimizeBtn.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
-        if (typeof AppController !== 'undefined') {
-          AppController.navigateTo('home');
-        }
+        const win = document.getElementById('app');
+        if (!win) return;
+        win.classList.add('window-minimized');
+        setTimeout(() => {
+          win.classList.remove('window-minimized');
+          win.classList.remove('window-closed');
+          if (typeof AppController !== 'undefined') {
+            AppController.navigateTo('home');
+          }
+        }, 500);
       }, true);
     }
 
@@ -335,6 +414,34 @@ const MacOSController = (() => {
 
   return { init, updateWindowTitle };
 })();
+
+// Shortcuts overlay function — defined inside the IIFE-adjacent scope
+(function() {
+  const _origInit = MacOSController.init;
+  // initShortcutsOverlay is called from init() above
+})();
+
+function initShortcutsOverlay() {
+  const overlay = document.getElementById('shortcuts-overlay');
+  const btn = document.getElementById('shortcuts-btn');
+  if (!overlay) return;
+
+  function open() { overlay.classList.add('active'); }
+  function close() { overlay.classList.remove('active'); }
+
+  if (btn) btn.addEventListener('click', open);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === '/') {
+      e.preventDefault();
+      overlay.classList.contains('active') ? close() : open();
+    }
+    if (e.key === 'Escape' && overlay.classList.contains('active')) {
+      close();
+    }
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   MacOSController.init();

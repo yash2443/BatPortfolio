@@ -14,7 +14,7 @@ const SettingsPage = (() => {
     const currentTheme = localStorage.getItem('bat24-theme') || 'dark';
     const autoWallpaper = localStorage.getItem('bat24-wallpaper-auto') !== 'false';
     const currentWallpaper = localStorage.getItem('bat24-wallpaper') || wallpapers[0];
-    const currentAccent = localStorage.getItem('bat24-accent') || '#f59e0b';
+    const currentAccent = localStorage.getItem('bat24-accent') || '#a78bfa';
     const currentFontSize = localStorage.getItem('bat24-fontsize') || '16px';
 
     return `
@@ -176,6 +176,9 @@ const SettingsPage = (() => {
   window.setAccentColor = function(color) {
     document.documentElement.style.setProperty('--accent-primary', color);
     localStorage.setItem('bat24-accent', color);
+    if (typeof ThemeController !== 'undefined' && ThemeController.updateAccentGlow) {
+      ThemeController.updateAccentGlow(color);
+    }
     refreshUI();
   };
 

@@ -1,7 +1,7 @@
 {
   "name": "atom",
   "version": "1.0.0",
-  "description": "",
+  "description": "BAT24 — Personal Portfolio",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "build": "vite build"
   },
   "keywords": [],
-  "author": "",
+  "author": "Yash Gupta",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

@@ -2,7 +2,7 @@
    BAT24 — Responsive Design
    ============================================ */
 
-/* --- Tablet (768px and below) --- */
+/* --- Tablet (768px and below) — iOS Mode --- */
 @media (max-width: 768px) {
   :root {
     --fs-hero: clamp(2.5rem, 10vw, 4rem);
@@ -11,70 +11,362 @@
   }
 
   .page-content {
-    padding: var(--space-10) var(--space-6) calc(var(--space-20) + 60px);
+    padding: var(--space-6) var(--space-4) calc(70px + env(safe-area-inset-bottom, 0px) + var(--space-4));
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
   }
 
-  /* macOS Window */
+  /* ---- Menu Bar → iOS Status Bar ---- */
+  .macos-menubar {
+    height: calc(44px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0 16px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  [data-theme="light"] .macos-menubar {
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .menubar-apple {
+    display: none;
+  }
+
+  .menubar-app-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 0;
+  }
+
+  .menubar-wifi,
+  .menubar-battery,
+  #control-center-btn {
+    display: none;
+  }
+
+  #spotlight-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .menubar-clock {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0 4px;
+  }
+
+  /* ---- Remove Window Chrome ---- */
   .macos-window {
-    width: calc(100% - 8px);
-    margin: calc(32px + 4px) 4px 0 4px;
-    height: calc(100% - 32px - 8px - 80px);
+    width: 100%;
+    margin: calc(44px + env(safe-area-inset-top, 0px)) 0 0 0;
+    height: calc(100% - 44px - env(safe-area-inset-top, 0px) - 70px - env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: var(--bg-primary);
+    animation: fadeIn 0.3s ease both;
   }
 
-  /* Dock */
+  .window-titlebar {
+    display: none;
+  }
+
+  .macos-wallpaper {
+    background: var(--bg-primary) !important;
+    background-image: none !important;
+  }
+
+  [data-theme="light"] .macos-wallpaper {
+    background: #f5f5f7 !important;
+    background-image: none !important;
+  }
+
+  /* ---- Dock → iOS Tab Bar ---- */
+  .app-dock {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    padding: 0 0 env(safe-area-inset-bottom, 0px) 0;
+    animation: none;
+  }
+
   .dock-container {
-    padding: var(--space-2);
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    padding: 8px 0 4px 0;
+    box-shadow: none;
   }
 
-  .dock-item {
-    width: 40px;
-    height: 40px;
-  }
-
-  .dock-icon-wrap {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+  [data-theme="light"] .dock-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-top-color: rgba(0, 0, 0, 0.1);
+    box-shadow: none;
   }
 
   .dock-items {
-    gap: 2px;
-    height: 44px;
+    justify-content: space-around;
+    width: 100%;
+    height: 52px;
+    gap: 0;
+    padding: 0 8px;
   }
 
-  /* Home Bento */
+  .dock-item {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    transform: none !important;
+    transition: opacity 0.15s ease;
+  }
+
+  .dock-item:active {
+    opacity: 0.6;
+    transform: scale(0.92) !important;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+
+  .dock-item.active::after {
+    width: 6px;
+    height: 6px;
+    bottom: 1px;
+  }
+
+  .dock-divider {
+    display: none;
+  }
+
+  .dock-item::before {
+    display: none !important;
+  }
+
+  .dock-container::after {
+    display: none;
+  }
+
+  .dock-item:hover::after {
+    display: none;
+  }
+
+  .dock-icon-wrap {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  [data-theme="light"] .dock-icon-wrap {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* ---- Static Bento Stack ---- */
   .home-bento {
     flex-direction: column;
-    max-width: 480px;
-    padding: 8px;
-    gap: 16px;
+    gap: 12px;
+    padding: 12px;
+    max-width: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    height: 100%;
+  }
+
+  .bento-col-main,
+  .bento-col-side {
+    flex: none;
+    width: 100%;
   }
 
   .bento-row {
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .bento-row > * {
+    flex: none;
+    width: 100%;
+  }
+
+  .widget-free-placed {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* ---- Fix 1: iOS Widget Card Styling ---- */
+  .bento-widget {
+    border-radius: 16px;
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-color);
+    transition: none;
   }
 
   .profile-widget {
     min-height: auto;
   }
 
+  .profile-header {
+    height: 120px;
+  }
+
+  .profile-content {
+    padding: 12px 16px 20px;
+  }
+
+  .profile-avatar-wrap {
+    width: 72px;
+    height: 72px;
+    margin-top: -52px;
+  }
+
+  .profile-name {
+    font-size: 20px;
+  }
+
+  .profile-title {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .profile-actions {
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn-chat,
+  .btn-linkedin {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
   .time-clock {
-    font-size: 32px;
+    font-size: 36px;
+    letter-spacing: -1px;
   }
 
-  /* Home */
-  .home-avatar {
-    width: 100px;
-    height: 100px;
+  .time-widget {
+    min-height: 140px;
   }
 
-  .home-actions {
+  .sticky-textarea {
+    font-size: 16px;
+    min-height: 120px;
+  }
+
+  .desktop-apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .desktop-app {
     flex-direction: column;
-    gap: var(--space-3);
+    align-items: center;
+    gap: 6px;
   }
 
-  /* Work page */
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+    border-radius: 14px;
+  }
+
+  .desktop-app span {
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .listening-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+  }
+
+  .album-art {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .track-info {
+    flex: 1;
+  }
+
+  .track-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .track-artist {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .btn-listen {
+    min-height: 36px;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 6px 14px;
+  }
+
+  /* ---- Fix 2: About Page ---- */
+  .about-header h1 {
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-snug);
+  }
+
+  .about-metrics {
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+  }
+
+  .metric-card {
+    min-width: 0;
+    flex: 1;
+    padding: var(--space-3) var(--space-2);
+    border-radius: 14px;
+  }
+
+  .metric-card:hover {
+    transform: none;
+  }
+
+  .metric-value {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-1);
+  }
+
+  .metric-label {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  /* ---- Fix 3: Work Page Sidebar → Filter Pills ---- */
   .work-page {
     flex-direction: column;
   }
@@ -82,66 +374,205 @@
   .work-sidebar {
     width: 100%;
     flex-shrink: 0;
-    border-right: none;
+    padding: var(--space-2) 0;
     border-bottom: 1px solid var(--border-color);
-    padding: var(--space-3) 0;
+    border-right: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--space-3);
+    scrollbar-width: none;
+  }
+
+  .work-sidebar::-webkit-scrollbar {
+    display: none;
   }
 
   .sidebar-nav {
     flex-direction: row;
-    overflow-x: auto;
-    gap: 4px;
-    padding: 0 var(--space-3);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .sidebar-nav::-webkit-scrollbar {
-    display: none;
+    gap: 6px;
+    padding: 4px var(--space-3);
+    flex-wrap: nowrap;
   }
 
   .sidebar-item {
     white-space: nowrap;
     flex-shrink: 0;
-    padding: var(--space-2) var(--space-3);
-    font-size: 12px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 22px;
+    font-size: 13px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-glass);
+    scroll-snap-align: start;
+  }
+
+  .sidebar-item.active {
+    background: var(--accent-primary);
+    color: #000;
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .toolbar-path {
+    display: none;
+  }
+
+  .work-toolbar {
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+  }
+
+  .toolbar-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .project-detail-title {
+    font-size: 24px;
+  }
+
+  .project-card {
+    min-height: 200px;
+    border-radius: 16px;
+  }
+
+  .work-scroll-container {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
   }
 
   .sidebar-section {
     margin-bottom: var(--space-2);
   }
 
-  .sidebar-title {
-    font-size: 9px;
-    padding: 0 var(--space-3);
-    margin-bottom: var(--space-1);
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .project-detail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-detail-title {
-    font-size: 22px;
-  }
-
-  /* Playground grid */
   .playground-grid {
     grid-template-columns: 1fr;
   }
 
-  /* Skills grid */
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Spotlight */
+  /* ---- Spotlight → iOS Bottom Sheet ---- */
+  .spotlight-overlay {
+    align-items: flex-end;
+    justify-content: stretch;
+    padding-top: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
   .spotlight-container {
-    width: 95vw;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 70vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .spotlight-overlay.active .spotlight-container {
+    transform: translateY(0);
+  }
+
+  .spotlight-container::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    margin: 10px auto 6px;
+  }
+
+  [data-theme="light"] .spotlight-container::before {
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .spotlight-input-wrap {
+    padding: 8px 16px 12px;
+  }
+
+  .spotlight-input {
+    font-size: 16px;
+  }
+
+  .spotlight-results {
+    max-height: 50vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---- Fix 5: Momentum Scroll ---- */
+  .about-page {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---- Fix 7: iOS Large Title ---- */
+  .ios-page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    padding: 16px 16px 8px;
+    font-family: var(--font-primary);
+    position: sticky;
+    top: 0;
+    background: var(--bg-primary);
+    z-index: 5;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+  }
+
+  .ios-page-title.scrolled {
+    font-size: 17px;
+    font-weight: 600;
+    border-bottom-color: var(--border-color);
+    padding: 12px 16px;
+  }
+
+  /* ---- Fix 9: iOS Back Button in Work ---- */
+  .toolbar-btn.back-btn {
+    width: auto;
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    background: transparent;
+    border-radius: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toolbar-btn.back-btn::before {
+    content: '‹';
+    font-size: 22px;
+    line-height: 1;
+    margin-top: -1px;
   }
 
   /* Control Center */
@@ -150,20 +581,14 @@
     right: 5vw;
   }
 
-  /* Desktop apps */
-  .desktop-apps {
-    gap: 16px;
+  .home-avatar {
+    width: 100px;
+    height: 100px;
   }
 
-  .app-icon {
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
-    border-radius: 12px;
-  }
-
-  .desktop-app span {
-    font-size: 10px;
+  .home-actions {
+    flex-direction: column;
+    gap: var(--space-3);
   }
 }
 
@@ -176,121 +601,38 @@
     --fs-2xl: 1.25rem;
   }
 
-  .page-content {
-    padding: var(--space-8) var(--space-4) calc(var(--space-16) + 60px);
-  }
-
-  /* macOS: hide some menubar items */
-  .menubar-wifi,
-  .menubar-battery {
-    display: none;
-  }
-
-  .menubar-clock {
-    font-size: 12px;
-  }
-
-  .menubar-app-name {
-    font-size: 12px;
-  }
-
-  /* Window */
-  .macos-window {
-    width: 100%;
-    margin: 32px 0 0 0;
-    border-radius: 0;
-    height: calc(100% - 32px - 70px);
-    border-left: none;
-    border-right: none;
-  }
-
-  .window-titlebar {
-    height: 38px;
-    padding: 0 12px;
-  }
-
-  .window-title {
-    font-size: 12px;
-  }
-
-  /* Dock - shrink further */
-  .app-dock {
-    bottom: var(--space-3);
-    left: var(--space-2);
-    right: var(--space-2);
-    transform: none;
-  }
-
-  .dock-container {
-    width: 100%;
-  }
-
-  .dock-items {
-    justify-content: center;
-  }
-
-  .dock-item {
-    width: 36px;
-    height: 36px;
-  }
-
-  .dock-icon-wrap {
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
-  }
-
-  /* Tooltips off on mobile */
-  .dock-item::before {
-    display: none;
-  }
-
-  /* Dock reflection off on mobile */
-  .dock-container::after {
-    display: none;
-  }
-
-  /* Home Bento */
   .home-bento {
-    padding: 4px;
-    gap: 12px;
+    padding: 8px;
+    gap: 8px;
   }
 
-  .profile-name {
-    font-size: 16px;
+  .about-metrics {
+    flex-direction: row;
   }
 
-  .profile-desc {
+  .timeline {
+    padding-left: var(--space-6);
+  }
+
+  .timeline-role {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .timeline-company {
     font-size: 12px;
   }
 
-  .profile-header {
-    height: 80px;
+  .timeline-year {
+    font-size: 10px;
   }
 
-  .profile-content {
-    padding: 12px 16px 16px;
+  .about-tab {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 14px;
   }
 
-  .time-clock {
-    font-size: 28px;
-  }
-
-  .time-widget {
-    min-height: 150px;
-  }
-
-  .github-count {
-    font-size: 28px;
-  }
-
-  .btn-chat,
-  .btn-linkedin {
-    font-size: 12px;
-    padding: 6px 12px;
-  }
-
-  /* Home */
   .home-page {
     padding: var(--space-4);
   }
@@ -321,7 +663,6 @@
     height: 36px;
   }
 
-  /* About */
   .about-page {
     gap: var(--space-8);
   }
@@ -330,11 +671,6 @@
     grid-template-columns: 1fr;
   }
 
-  .timeline {
-    padding-left: var(--space-6);
-  }
-
-  /* Work */
   .project-card-info {
     padding: var(--space-4);
   }
@@ -344,75 +680,27 @@
     gap: var(--space-2);
   }
 
-  .toolbar-path {
-    font-size: 11px;
-    padding: 3px 8px;
-  }
-
-  /* Experiment */
   .experiment-card {
     padding: var(--space-6);
   }
 
-  /* Spotlight */
-  .spotlight-overlay {
-    padding-top: 10vh;
-  }
-
-  .spotlight-input {
-    font-size: 16px;
-  }
-
-  /* Sticky Widget */
-  .sticky-textarea {
-    font-size: 13px;
-    min-height: 100px;
-  }
-
-  /* Desktop apps */
   .desktop-apps {
     gap: 12px;
   }
 
-  .app-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
-    border-radius: 10px;
-  }
-
-  .desktop-app span {
-    font-size: 9px;
-  }
-
-  /* Control center */
   .control-center {
     width: calc(100% - 16px);
     right: 8px;
+  }
+
+  .work-scroll-container {
+    padding: var(--space-3);
+    -webkit-overflow-scrolling: touch;
   }
 }
 
 /* --- Very small screens (360px and below) --- */
 @media (max-width: 360px) {
-  .menubar-clock {
-    font-size: 11px;
-  }
-
-  .dock-item {
-    width: 32px;
-    height: 32px;
-  }
-
-  .dock-icon-wrap {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-  }
-
-  .dock-divider {
-    margin: 0 var(--space-1);
-  }
-
   .time-clock {
     font-size: 24px;
     letter-spacing: 1px;
@@ -421,6 +709,23 @@
   .profile-actions {
     flex-direction: column;
     gap: 6px;
+  }
+}
+
+/* --- Touch devices: hide drag handles entirely --- */
+@media (hover: none) {
+  .drag-handle {
+    display: none;
+  }
+  .reset-widgets-btn {
+    display: none;
+  }
+}
+
+/* Desktop: hide iOS title */
+@media (min-width: 769px) {
+  .ios-page-title {
+    display: none;
   }
 }
 
@@ -461,47 +766,19 @@
   }
 }
 
-/* Dock animations override for mobile */
-@media (max-width: 480px) {
-  @keyframes dockSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(100px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
 /* Landscape mobile */
 @media (max-height: 500px) and (orientation: landscape) {
   .macos-menubar {
-    height: 28px;
+    height: calc(28px + env(safe-area-inset-top, 0px));
   }
 
   .macos-window {
-    margin-top: 32px;
-    height: calc(100% - 32px - 60px);
-  }
-
-  .dock-items {
-    height: 36px;
-  }
-
-  .dock-item {
-    width: 32px;
-    height: 32px;
-  }
-
-  .dock-icon-wrap {
-    width: 28px;
-    height: 28px;
+    margin-top: calc(28px + env(safe-area-inset-top, 0px));
+    height: calc(100% - 28px - env(safe-area-inset-top, 0px) - 52px - env(safe-area-inset-bottom, 0px));
   }
 
   .app-dock {
-    bottom: 4px;
+    bottom: 0;
   }
 
   .home-bento {

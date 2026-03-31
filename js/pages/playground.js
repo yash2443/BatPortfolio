@@ -63,7 +63,7 @@ const PlaygroundPage = (() => {
                 <div class="experiment-card-tech">
                   ${exp.tags.map(t => `<span class="tag">${t}</span>`).join('')}
                 </div>
-                <button onclick="alert('Loading \\'${exp.title}\\' experiment environment...\\n\\nStatus: Under Construction 🚧')" class="experiment-card-link" style="background:transparent; border:none; color:var(--text-secondary); cursor:pointer; font-family:var(--font-primary); font-size:var(--fs-sm); display:flex; align-items:center; gap:4px; padding:0;">
+                <button onclick="if(window.BAT24Toast) window.BAT24Toast.show('${exp.title} \u2014 coming soon', { icon: 'solar:hourglass-bold' })" class="experiment-card-link" style="background:transparent; border:none; color:var(--text-secondary); cursor:pointer; font-family:var(--font-primary); font-size:var(--fs-sm); display:flex; align-items:center; gap:4px; padding:0;">
                   <span>Explore</span>
                   <span class="iconify" data-icon="solar:arrow-right-up-linear" data-width="14"></span>
                 </button>

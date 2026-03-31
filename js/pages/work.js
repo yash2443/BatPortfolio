@@ -8,7 +8,7 @@ const WorkPage = (() => {
       id: 'learn-n-grow',
       title: 'Learn N Grow (ET Masterclass)',
       description: 'Join ET Masterclass to learn investing, personal finance, AI, and leadership from industry experts. Architected a centralized discovery hub that significantly increased unique user discoverability for masterclass operations.',
-      category: 'growth',
+      category: 'product-ops',
       tags: ['Product Ops', 'UI/UX', 'Growth'],
       year: '2024-2025',
       color: '#34d399',
@@ -87,6 +87,7 @@ const WorkPage = (() => {
         </div>
 
         <div class="work-content-area">
+          <div class="ios-page-title">Work</div>
           <div class="work-toolbar">
             <div class="toolbar-controls">
               <button class="toolbar-btn" id="btn-back">
@@ -122,7 +123,7 @@ const WorkPage = (() => {
     return `
       <div class="work-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
         ${filtered.map((project, i) => `
-          <div class="project-card" onclick="WorkPage.openProject('${project.id}')" style="animation-delay: ${i * 50}ms">
+          <div class="project-card animate-on-scroll" onclick="WorkPage.openProject('${project.id}')" style="animation-delay: ${i * 50}ms">
             <div class="project-card-image" style="height: 140px;">
               <img src="${project.img}" alt="${project.title}">
               <div class="project-card-overlay" style="padding: 12px; align-items: flex-start; justify-content: flex-end;">
@@ -233,8 +234,30 @@ const WorkPage = (() => {
     if (workContainer) {
       workContainer.style.transition = 'opacity 0.15s ease';
     }
+
+    if (window.AnimationController && AnimationController.observeElements) {
+      AnimationController.observeElements(container);
+    }
+
+    // Fix 9: iOS-style back button on mobile
+    const backBtnEl = container.querySelector('#btn-back');
+    if (backBtnEl && window.innerWidth <= 768) {
+      backBtnEl.classList.add('back-btn');
+      backBtnEl.textContent = 'Work';
+    }
+
+    // iOS large title scroll behavior (mobile only)
+    if (window.innerWidth <= 768) {
+      const scrollEl = container.querySelector('.page-content') || container;
+      const title = container.querySelector('.ios-page-title');
+      if (scrollEl && title) {
+        scrollEl.addEventListener('scroll', () => {
+          title.classList.toggle('scrolled', scrollEl.scrollTop > 40);
+        }, { passive: true });
+      }
+    }
   }
 
   // Expose methods for inline onclick handlers
-  return { render, afterRender, openProject, resetView };
+  return { render, afterRender, openProject, resetView, getProjects: () => projects };
 })();
